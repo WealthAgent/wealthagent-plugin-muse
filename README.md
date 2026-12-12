@@ -1,25 +1,26 @@
 # WealthAgent for Muse
 
-See the [usage guide](muse/README.md) for eligibility, data sharing and
-examples. Muse uses a hosted connector. The public reference includes usage examples, seven workflows and the tool guide. These files document the service and do not install a plugin in Muse.
+**Preview · Customer connections are currently unavailable.**
 
-## Validate the public files
+Ask Muse about a Canadian retirement plan you’ve saved in WealthAgent.
+You can check how much income remains after expenses, compare scenarios
+or review a saved stress test.
 
-Use Node.js 26.8.2 and Task 3.53.1. Run `task verify` in this repository.
-The tests run offline without an account, network services or an adjacent
-checkout. The publisher manages authentication, submission and review
-separately. Keep those materials out of this repository.
+> When was my last stress test run, and does it reflect the retirement
+> date in my current plan?
 
-## Refresh the workflows
+Muse connects directly to WealthAgent. There’s no plugin to download.
 
-The MCP server owns the seven skills and the tool reference. Review the
-eight Markdown files before updating the export SHA-256 in `scripts/skills.mjs`.
-Import only the reviewed export. Keep changes out of generated files.
+## Access and privacy
 
-```sh
-task skills:sync -- /absolute/path/to/mcp-skills.json
-task skills:check -- /absolute/path/to/mcp-skills.json
-task verify
-```
+You need WealthAgent Plus or Premium and must be of legal age in Canada
+outside Quebec. For shared plans, both you and the plan owner must
+enable the same app.
+
+When connected, Muse can receive display names and financial details
+from your current and future plans, including eligible shared plans.
+Access is read-only. Forecasts are estimates based on your saved assumptions.
+
+[Muse connection and privacy guide](muse/README.md) · [Support](https://wealthagent.ca/contact/) · [Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/)
 
 Copyright WealthAgent Inc. All rights reserved. The files and brand assets are proprietary.

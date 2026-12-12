@@ -1,10 +1,11 @@
 # WealthAgent for Muse
 
-**Preview only. Customer connections are unavailable.** Muse connects to the hosted WealthAgent service at `https://mcp.wealthagent.ca`. These workflows document the connection. They do not install a connector in Muse.
+**Preview only. Customer connections are unavailable.**
+
+Muse connects directly to WealthAgent at `https://mcp.wealthagent.ca`.
+There’s nothing to download.
 
 **Retirement forecasts and saved plan comparisons**
-
-## Directory description
 
 Ask Muse how much cash your household expects to have after expenses, what taxes
 your plan projects, or how retiring earlier changes your forecast. WealthAgent
@@ -15,7 +16,7 @@ You can review your accounts and goals, look up statutory minimum withdrawals
 and check saved stress results. Premium also includes saved recommendations and
 a list of changes in a saved scenario.
 
-## Before connecting
+## Connecting when access is available
 
 You need an existing WealthAgent account with Plus or Premium access. WealthAgent
 is available to individuals living in Canada outside Quebec who have reached
@@ -23,9 +24,16 @@ the age of majority in their province or territory (18 or 19). Standard access
 does not qualify. WealthAgent charges no additional connector fee. Muse’s own
 terms and charges may apply.
 
-Turn on **Muse** in **Manage account → Connections** and authorize WealthAgent
-in Muse with the same account. Muse can receive display names and financial
-information from your current and future plans and scenarios. Shared plans
+1. In WealthAgent, open **Manage account → Connections**. Read the privacy
+   information and turn on **Muse**. If Muse is missing, your account cannot
+   connect yet.
+2. In Muse, connect to WealthAgent and sign in with the same account.
+3. Ask Muse which plans you can review.
+
+## What you share
+
+Muse can receive display names and financial information from your
+current and future plans and scenarios. Shared plans
 require the owner to turn on Muse too. Enabling Muse also lets eligible
 collaborators use it with plans you own. Turn it off in WealthAgent to stop
 future access through your account and to plans you own. This does not erase
@@ -46,6 +54,7 @@ financial, investment, tax or legal advice.
 
 ## Privacy and support
 
-Review [Muse privacy](https://muse.ai/privacy) before connecting. Never enter credentials in chat.
+Review [Muse’s privacy policy](https://muse.ai/privacy) before connecting.
+Never enter credentials in chat.
 
 [Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/) · [Support](https://wealthagent.ca/contact/)
