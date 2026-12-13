@@ -10,7 +10,11 @@ export function check(directory = root) {
   assert.deepEqual([...files.keys()].sort(), inventory, 'Incomplete source');
   assert.equal(sha256(files.get(icon)), '7adbe267ce7f08a03bdb1b0d6d60029d9071ab0f4bfddb8e80a8bb3ac5893a35', 'Unexpected icon');
   checkSkills(files);
-  const text = files.get('README.md').toString('utf8').replace(/\s+/g, ' ');
+  const guide = files.get('README.md').toString('utf8');
+  // The public listing starts with the description and ends before the support links.
+  const listing = guide.match(/^\*\*Retirement [\s\S]*?(?=^## Privacy and support$)/m)?.[0];
+  assert(listing && /^## Example requests$/m.test(listing), 'Missing or misplaced Muse listing sections');
+  const text = guide.replace(/\s+/g, ' ');
   assert([endpoint, 'Plus', 'Premium', 'outside Quebec', 'Connections', 'read-only',
     'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/contact/'].every(term => text.includes(term)),
     'Missing public access or privacy information');
