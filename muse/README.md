@@ -57,4 +57,4 @@ financial, investment, tax or legal advice.
 Review [Muse’s privacy policy](https://muse.ai/privacy) before connecting.
 Never enter credentials in chat.
 
-[Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/) · [Support](https://wealthagent.ca/contact/)
+[Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/) · [Support](https://wealthagent.ca/en-ca/contact/)
