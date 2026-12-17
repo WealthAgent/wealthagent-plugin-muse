@@ -11,7 +11,7 @@ export function check(directory = root) {
   assert.equal(sha256(files.get(icon)), '7adbe267ce7f08a03bdb1b0d6d60029d9071ab0f4bfddb8e80a8bb3ac5893a35', 'Unexpected icon');
   checkSkills(files);
   const text = files.get('README.md').toString('utf8').replace(/\s+/g, ' ');
-  assert([endpoint, 'Plus', 'Premium', 'outside Quebec', 'Connections', 'read-only',
+  assert([endpoint, 'Plus', 'Premium', 'living in Canada who have reached', 'Connections', 'read-only',
     'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/en-ca/contact/'].every(term => text.includes(term)),
     'Missing public access or privacy information');
   for (const [name, bytes] of files) {
