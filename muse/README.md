@@ -19,7 +19,7 @@ a list of changes in a saved scenario.
 ## Connecting when access is available
 
 You need an existing WealthAgent account with Plus or Premium access. WealthAgent
-is available to individuals living in Canada outside Quebec who have reached
+is available to individuals living in Canada who have reached
 the age of majority in their province or territory (18 or 19). Standard access
 does not qualify. WealthAgent charges no additional connector fee. Muse’s own
 terms and charges may apply.
@@ -57,4 +57,4 @@ financial, investment, tax or legal advice.
 Review [Muse’s privacy policy](https://muse.ai/privacy) before connecting.
 Never enter credentials in chat.
 
-[Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/) · [Support](https://wealthagent.ca/contact/)
+[Privacy](https://wealthagent.ca/privacy-policy/) · [Terms](https://wealthagent.ca/terms-of-service/) · [Support](https://wealthagent.ca/en-ca/contact/)

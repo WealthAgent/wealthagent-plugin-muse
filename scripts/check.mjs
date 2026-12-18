@@ -15,8 +15,8 @@ export function check(directory = root) {
   const listing = guide.match(/^\*\*Retirement [\s\S]*?(?=^## Privacy and support$)/m)?.[0];
   assert(listing && /^## Example requests$/m.test(listing), 'Missing or misplaced Muse listing sections');
   const text = guide.replace(/\s+/g, ' ');
-  assert([endpoint, 'Plus', 'Premium', 'outside Quebec', 'Connections', 'read-only',
-    'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/contact/'].every(term => text.includes(term)),
+  assert([endpoint, 'Plus', 'Premium', 'living in Canada who have reached', 'Connections', 'read-only',
+    'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/en-ca/contact/'].every(term => text.includes(term)),
     'Missing public access or privacy information');
   for (const [name, bytes] of files) {
     if (name === icon) continue;

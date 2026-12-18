@@ -11,6 +11,8 @@ test('keeps the example requests inside the Muse listing', () => {
   cpSync(root, copy.path, { recursive: true });
   const file = path.join(copy.path, 'README.md');
   const guide = readFileSync(file, 'utf8');
+  writeFileSync(file, guide.replace('/en-ca/contact/', '/contact/'));
+  assert.throws(() => check(copy.path), /access or privacy/);
   for (const changed of [
     guide.replace('**Retirement ', '**Saved retirement '),
     guide.replace('## Example requests', '## Examples'),
