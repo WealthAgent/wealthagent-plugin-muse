@@ -1,10 +1,28 @@
 import assert from 'node:assert/strict';
-import { appendFileSync, cpSync, mkdtempDisposableSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdtempDisposableSync, readFileSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { check } from '../scripts/check.mjs';
 import { root, skills, verifyExport } from '../scripts/skills.mjs';
+
+test('keeps the example requests inside the Muse listing', () => {
+  using copy = mkdtempDisposableSync(path.join(tmpdir(), 'muse-listing-'));
+  cpSync(root, copy.path, { recursive: true });
+  const file = path.join(copy.path, 'README.md');
+  const guide = readFileSync(file, 'utf8');
+  writeFileSync(file, guide.replace('/en-ca/contact/', '/contact/'));
+  assert.throws(() => check(copy.path), /access or privacy/);
+  for (const changed of [
+    guide.replace('**Retirement ', '**Saved retirement '),
+    guide.replace('## Example requests', '## Examples'),
+    guide.replace('## Privacy and support', '## Privacy'),
+    guide.replace('## Example requests', '## Privacy and support\n\n## Example requests'),
+  ]) {
+    writeFileSync(file, changed);
+    assert.throws(() => check(copy.path), /Muse listing/);
+  }
+});
 
 test('rejects private files, credentials and unreviewed workflows', () => {
   using copy = mkdtempDisposableSync(path.join(tmpdir(), 'public-source-'));
