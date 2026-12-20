@@ -24,6 +24,29 @@ test('keeps the example requests inside the Muse listing', () => {
   }
 });
 
+test('requires one example section with four distinct requests', () => {
+  using copy = mkdtempDisposableSync(path.join(tmpdir(), 'muse-examples-'));
+  cpSync(root, copy.path, { recursive: true });
+  const file = path.join(copy.path, 'README.md');
+  const guide = readFileSync(file, 'utf8');
+  const replace = body => guide.replace(/^(## Example requests\r?\n)[\s\S]*?(?=^## Privacy and support$)/m,
+    (_, heading) => heading + '\n' + body.join('\n') + '\n\n');
+  const requests = ['- Review income.', '- Explain taxes.', '- Compare scenarios.', '- Show expenses.'];
+  const valid = replace(requests);
+  writeFileSync(file, valid);
+  check(copy.path);
+
+  for (const invalid of [
+    [], requests.slice(1), [...requests, '- Review withdrawals.'],
+    ['-   ', ...requests.slice(1)], ['Review income.', ...requests.slice(1)],
+    ['- Explain    taxes. ', ...requests.slice(1)],
+    ['## Example requests', ...requests],
+  ]) {
+    writeFileSync(file, replace(invalid));
+    assert.throws(() => check(copy.path), /Muse (listing|example)/);
+  }
+});
+
 test('rejects private files, credentials and unreviewed workflows', () => {
   using copy = mkdtempDisposableSync(path.join(tmpdir(), 'public-source-'));
   cpSync(root, copy.path, { recursive: true });

@@ -13,7 +13,13 @@ export function check(directory = root) {
   const guide = files.get('README.md').toString('utf8');
   // The public listing starts with the description and ends before the support links.
   const listing = guide.match(/^\*\*Retirement [\s\S]*?(?=^## Privacy and support$)/m)?.[0];
-  assert(listing && /^## Example requests$/m.test(listing), 'Missing or misplaced Muse listing sections');
+  const sections = listing?.split(/^## Example requests$/m);
+  assert(sections?.length === 2, 'Missing, misplaced or repeated Muse listing sections');
+  const [body] = sections[1].split(/^## /m);
+  const requests = body.split(/\r?\n/).filter(line => line.trim())
+    .map(line => line.match(/^-\s+(.+)$/)?.[1].trim().replace(/\s+/g, ' '));
+  assert(requests.length === 4 && requests.every(Boolean) && new Set(requests).size === 4,
+    'Expected four distinct Muse example requests');
   const text = guide.replace(/\s+/g, ' ');
   assert([endpoint, 'Plus', 'Premium', 'living in Canada who have reached', 'Connections', 'read-only',
     'https://wealthagent.ca/privacy-policy/', 'https://wealthagent.ca/en-ca/contact/'].every(term => text.includes(term)),
